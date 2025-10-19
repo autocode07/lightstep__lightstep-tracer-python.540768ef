@@ -80,18 +80,6 @@ class ThriftConverter(Converter):
         for span in report.span_records:
             if not span.log_records:
                 continue
-            for log in span.log_records:
-                index = span.log_records.index(log)
-                if log.payload_json is not None:
-                    try:
-                        log.payload_json = \
-                            jsonpickle.encode(log.payload_json,
-                                              unpicklable=False,
-                                              make_refs=False,
-                                              max_depth=constants.JSON_MAX_DEPTH)
-                    except:
-                        log.payload_json = jsonpickle.encode(constants.JSON_FAIL)
-                span.log_records[index] = log
         return report
 
     def combine_span_records(self, report_request, span_records):
