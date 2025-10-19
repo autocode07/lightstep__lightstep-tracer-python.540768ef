@@ -136,9 +136,9 @@ class Report_args(object):
     """
 
 
-    def __init__(self, auth=None, request=None,):
-        self.auth = auth
-        self.request = request
+    def __init__(self, auth=None, request=None):
+        """TODO: Implement this function"""
+        pass
 
     def read(self, iprot):
         if iprot._fast_decode is not None and isinstance(iprot.trans, TTransport.CReadableTransport) and self.thrift_spec is not None:

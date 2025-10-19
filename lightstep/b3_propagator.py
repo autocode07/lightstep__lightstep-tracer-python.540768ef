@@ -24,53 +24,8 @@ class B3Propagator(Propagator):
     """
 
     def inject(self, span_context, carrier):
-
-        traceid = span_context.trace_id
-        spanid = span_context.span_id
-
-        baggage = span_context.baggage
-
-        parentspanid = baggage.pop(_PARENTSPANID, None)
-        if parentspanid is not None:
-            carrier[_PARENTSPANID] = parentspanid
-
-        flags = baggage.pop(_FLAGS, None)
-        if flags is not None:
-            carrier[_FLAGS] = flags
-
-        sampled = baggage.pop(_SAMPLED, None)
-
-        if sampled is None:
-            carrier[_SAMPLED] = 1
-        else:
-            if flags == 1:
-                _LOG.warning(
-                    "x-b3-flags: 1 implies x-b3-sampled: 1, not sending "
-                    "the value of x-b3-sampled"
-                )
-            else:
-                if isinstance(sampled, bool):
-                    warn(
-                        "The value of x-b3-sampled should "
-                        "be {} instead of {}".format(
-                            int(sampled), sampled
-                        )
-                    )
-                carrier[_SAMPLED] = sampled
-
-        if sampled is flags is (traceid and spanid) is None:
-            warn(
-                "If not propagating only the sampling state, traceid and "
-                "spanid must be defined, setting sampling state to 1."
-            )
-            carrier[_SAMPLED] = 1
-
-        carrier.update(baggage)
-
-        if traceid is not None:
-            carrier[_TRACEID] = format(traceid, "x")
-        if spanid is not None:
-            carrier[_SPANID] = format(spanid, "x")
+        """TODO: Implement this function"""
+        pass
 
     def extract(self, carrier):
 

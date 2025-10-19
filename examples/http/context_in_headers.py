@@ -38,16 +38,8 @@ class RemoteHandler(BaseHTTPRequestHandler):
     """
 
     def do_GET(self):
-        server_span = before_answering_request(self, opentracing.tracer)
-        with opentracing.tracer.scope_manager.activate(server_span, True):
-            server_span.log_event('request received', self.path)
-
-            self.send_response(200)
-            self.send_header('Content-type', 'text/html')
-            self.end_headers()
-            self.wfile.write("Hello World!".encode("utf-8"))
-
-            server_span.log_event('prepared response', self.path)
+        """TODO: Implement this function"""
+        pass
 
 
 def before_sending_request(request):

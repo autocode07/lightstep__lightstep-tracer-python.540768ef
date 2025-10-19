@@ -84,7 +84,8 @@ class KeyValue(object):
         return '%s(%s)' % (self.__class__.__name__, ', '.join(L))
 
     def __eq__(self, other):
-        return isinstance(other, self.__class__) and self.__dict__ == other.__dict__
+        """TODO: Implement this function"""
+        pass
 
     def __ne__(self, other):
         return not (self == other)
@@ -467,7 +468,7 @@ class LogRecord(object):
         return not (self == other)
 
 
-class TraceJoinId(object):
+class TraceJoinId():
     """
     Attributes:
      - TraceKey
@@ -912,7 +913,8 @@ class SampleCount(object):
         oprot.writeStructEnd()
 
     def validate(self):
-        return
+        """TODO: Implement this function"""
+        pass
 
     def __repr__(self):
         L = ['%s=%r' % (key, value)
@@ -989,10 +991,9 @@ class MetricsSample(object):
             oprot.writeFieldEnd()
         oprot.writeFieldStop()
         oprot.writeStructEnd()
-
     def validate(self):
-        if self.name is None:
-            raise TProtocolException(message='Required field name is unset!')
+        """TODO: Implement this function"""
+        pass
         return
 
     def __repr__(self):

@@ -73,7 +73,8 @@ if sys.version_info[0] == 2:
 
     # Coerce to ascii (bytes) under Python 2.
     def _coerce_str(val):
-        return _coerce_to_bytes(val)
+        """TODO: Implement this function"""
+        pass
 else:
 
     # Coerce to utf-8 under Python 3.
