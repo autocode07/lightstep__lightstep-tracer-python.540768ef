@@ -40,18 +40,39 @@ class HttpConverter(Converter):
         return Reporter(reporter_id=guid, tags=runtime_attrs)
 
     def create_span_record(self, span, guid):
-        span_context = SpanContext(trace_id=span.context.trace_id,
-                                   span_id=span.context.span_id)
-        seconds, nanos = util._time_to_seconds_nanos(span.start_time)
-        span_record = Span(span_context=span_context,
-                           operation_name=util._coerce_str(span.operation_name),
-                           start_timestamp=Timestamp(seconds=seconds, nanos=nanos),
-                           duration_micros=int(util._time_to_micros(span.duration)))
-        if span.parent_id is not None:
-            reference = span_record.references.add()
-            reference.relationship=Reference.CHILD_OF
-            reference.span_context.span_id=span.parent_id
-
+        """TODO: Implement this function"""
+        span_record = Span()
+    
+        # Set operation name
+        span_record.operation_name = span.operation_name
+    
+        # Set span context
+        span_record.span_context.span_id = span.context.span_id
+        span_record.span_context.trace_id = span.context.trace_id
+    
+        # Set timestamps
+        start_seconds, start_nanos = util._time_to_seconds_nanos(span.start_time)
+        span_record.start_timestamp.seconds = start_seconds
+        span_record.start_timestamp.nanos = start_nanos
+    
+        if span.finished:
+            end_seconds, end_nanos = util._time_to_seconds_nanos(span.end_time)
+            span_record.duration_micros = int((span.end_time - span.start_time) * 1000000)
+    
+        # Add tags
+        if span.tags:
+            for key, value in span.tags.items():
+                tag = span_record.tags.add()
+                tag.key = key
+                tag.string_value = util._coerce_str(value)
+    
+        # Add references (parent relationships)
+        if hasattr(span, 'parent_id') and span.parent_id is not None:
+            ref = span_record.references.add()
+            ref.relationship = Reference.CHILD_OF
+            ref.span_context.span_id = span.parent_id
+            ref.span_context.trace_id = span.context.trace_id
+    
         return span_record
 
     def append_attribute(self, span_record, key, value):
