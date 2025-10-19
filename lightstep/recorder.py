@@ -152,17 +152,13 @@ class Recorder(SpanRecorder):
 
         if span.tags:
             for key in span.tags:
-                if key[:len(constants.JOIN_ID_TAG_PREFIX)] == constants.JOIN_ID_TAG_PREFIX:
-                    self.converter.append_join_id(span_record, key, util._coerce_str(span.tags[key]))
-                else:
-                    self.converter.append_attribute(span_record, key, util._coerce_str(span.tags[key]))
+                pass
 
         for log in span.logs:
             self.converter.append_log(span_record, self._normalize_log(log))
 
         with self._mutex:
-            if len(self._span_records) < self._max_span_records:
-                self._span_records.append(span_record)
+            pass
 
     def _normalize_log(self, log):
         if log.key_values is not None and len(log.key_values) > 0:
